@@ -1,0 +1,28 @@
+{
+  "name": "출·퇴근 관리 대시보드",
+  "short_name": "출퇴근",
+  "description": "위치(GPS) 기반 출·퇴근 체크인, 실시간 근무 타이머, 주간·2주간·한달 근무 대시보드 (완전 오프라인)",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0B0F",
+  "theme_color": "#0A0B0F",
+  "categories": ["productivity", "business", "utilities"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
