@@ -45,3 +45,7 @@ sh scripts/deploy_commute_tracker_pages.sh
 ```
 
 `main` 과 `gh-pages` 에 같은 커밋을 푸시하면 GitHub Pages(소스: gh-pages / 루트)가 자동으로 게시합니다.
+
+> **내용을 고쳐 다시 배포할 때**: `sw.js` 의 `CACHE_NAME` 을 `commute-tracker-v2` 처럼 올려 주세요.
+> 캐시 우선(cache-first) 방식이라, 이름을 올려야 이미 설치한 휴대폰이 새 파일을 받아 갱신합니다.
+> (이름을 그대로 두면 앱은 계속 예전 캐시로 열립니다.)
