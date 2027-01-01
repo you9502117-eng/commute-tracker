@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>출·퇴근 관리 대시보드</title>
 <meta name="theme-color" content="#0A0B0F">
+<meta name="commute-tracker-version" content="2.0.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -512,6 +513,72 @@
   }
   .warnstrip.on { display: block; }
 
+  /* ---------- v2: 자동 기록 배너 ---------- */
+  [hidden] { display: none !important; }
+  .autobanner {
+    position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top));
+    transform: translateX(-50%) translateY(-16px);
+    width: calc(100vw - 20px); max-width: 560px; z-index: 130;
+    display: flex; align-items: center; gap: 11px;
+    background: linear-gradient(135deg, #0E4B3A, #0A2E26 70%, #0A1B17);
+    border: 1.5px solid rgba(52,211,153,0.75); border-radius: 18px;
+    padding: 13px; box-shadow: 0 18px 44px rgba(0,0,0,0.65);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+  }
+  .autobanner.on { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+  .autobanner.warn { background: linear-gradient(135deg, #4A3410, #2B1E0A 70%, #1B1408); border-color: rgba(251,191,36,0.8); }
+  .autobanner.info { background: linear-gradient(135deg, #1E3361, #14264A 70%, #0C1524); border-color: rgba(96,165,250,0.75); }
+  .autobanner .ab-ico { font-size: 26px; line-height: 1; flex: 0 0 auto; }
+  .autobanner .ab-body { flex: 1 1 auto; min-width: 0; }
+  .autobanner .ab-t { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #ECFDF5; word-break: keep-all; }
+  .autobanner.warn .ab-t { color: #FEF3C7; }
+  .autobanner .ab-s { font-size: 11.5px; line-height: 1.45; margin-top: 3px; color: rgba(226,232,240,0.85); word-break: keep-all; }
+  .autobanner .ab-x { flex: 0 0 auto; min-width: 40px; min-height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.22); color: #E2E8F0; font-size: 17px; cursor: pointer; }
+  .brand-s .ver { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: #93C5FD; border: 1px solid rgba(96,165,250,0.4); background: rgba(30,51,97,0.5); border-radius: 99px; padding: 1px 5px; margin-left: 4px; vertical-align: 1px; }
+
+  /* ---------- v2: 출처 배지 ---------- */
+  .tag.g { color: #93C5FD; border-color: rgba(96,165,250,0.4); background: rgba(30,51,97,0.4); }
+
+  /* ---------- v2: 지도 링크 · 빠른 입력 ---------- */
+  .paste-row { display: flex; gap: 6px; align-items: stretch; }
+  .paste-row .inp { flex: 1 1 auto; min-width: 0; font-size: 12px; }
+  .paste-row .btn { flex: 0 0 auto; white-space: nowrap; padding: 6px 10px; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qchip {
+    min-height: 42px; padding: 5px 10px; border-radius: 99px; cursor: pointer;
+    border: 1px dashed rgba(96,165,250,0.5); background: rgba(30,51,97,0.28);
+    color: #DBEAFE; font-size: 11px; font-weight: 700; font-family: var(--sans);
+  }
+  .qchip:active { background: rgba(59,110,214,0.4); }
+  .paste-msg { display: none; margin-top: 6px; font-size: 10.5px; line-height: 1.5; border-radius: 9px; padding: 7px 8px; white-space: pre-line; word-break: keep-all; }
+  .paste-msg.on { display: block; }
+  .paste-msg.ok { color: #A7F3D0; background: rgba(6,78,59,0.22); border: 1px solid rgba(52,211,153,0.32); }
+  .paste-msg.warn { color: #FDE68A; background: rgba(120,53,15,0.22); border: 1px solid rgba(251,191,36,0.38); }
+  .paste-msg.bad { color: #FECACA; background: rgba(127,29,29,0.22); border: 1px solid rgba(248,113,113,0.38); }
+
+  /* ---------- v2: 삼성 루틴 자동화 카드 ---------- */
+  .auto-loc { background: var(--surface2); border: 1px solid var(--line2); border-radius: 14px; padding: 10px; margin-top: 9px; min-width: 0; }
+  .auto-h { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-width: 0; }
+  .auto-h .loc-no { width: 28px; height: 28px; font-size: 11px; border-radius: 9px; }
+  .auto-n { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .auto-n .auto-warn { color: #FCD34D; font-weight: 700; font-size: 10.5px; }
+  .auto-u { background: rgba(10,11,15,0.42); border: 1px solid var(--line); border-radius: 11px; padding: 7px 8px; margin-bottom: 6px; min-width: 0; }
+  .auto-u .au-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .au-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+  .au-tag.in { color: #04231A; background: linear-gradient(135deg, #34D399, #6EE7B7); }
+  .au-tag.out { color: #fff; background: linear-gradient(135deg, #B91C1C, #F87171); }
+  .auto-u .au-copy { min-height: 40px; padding: 4px 12px; font-size: 11.5px; }
+  .auto-u .au-copy.copied { background: linear-gradient(135deg, #0F766E, #34D399); color: #04231A; border-color: rgba(52,211,153,0.6); }
+  .auto-u .au-url { display: block; font-family: var(--mono); font-size: 10px; line-height: 1.45; color: #93C5FD; word-break: break-all; user-select: all; -webkit-user-select: all; }
+  .auto-tog { margin-top: 1px; min-height: 40px !important; font-size: 11px !important; }
+  .autoguide { margin-top: 10px; border: 1px solid var(--line2); border-radius: 13px; padding: 9px 11px; background: rgba(10,11,15,0.34); }
+  .autoguide summary { cursor: pointer; font-size: 12px; font-weight: 800; color: #DBEAFE; min-height: 28px; display: flex; align-items: center; }
+  .autoguide ol { margin: 7px 0 0; padding-left: 18px; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+  .autoguide ol li { margin-bottom: 5px; }
+  .autoguide ol b { color: var(--text); }
+  .autoguide .limit { margin-top: 8px; font-size: 10.5px; line-height: 1.55; color: #FCD34D; background: rgba(120,53,15,0.2); border: 1px solid rgba(251,191,36,0.32); border-radius: 9px; padding: 7px 8px; word-break: keep-all; }
+  .autoguide .note { margin-top: 6px; font-size: 10.5px; line-height: 1.55; color: var(--dim); word-break: keep-all; }
+
   /* desktop */
   @media (min-width: 760px) {
     .wrap { max-width: 1000px; padding: 18px 18px 108px; }
@@ -533,6 +600,7 @@
 </style>
 </head>
 <body>
+<div class="autobanner" id="autoBanner" role="status" aria-live="assertive" hidden></div>
 <div class="wrap">
 
   <div class="topbar">
@@ -540,7 +608,7 @@
       <div class="brand-mark" aria-hidden="true">⏱</div>
       <div style="min-width:0">
         <div class="brand-t">출.퇴근 관리 대시보드</div>
-        <div class="brand-s" id="topStamp">--:--</div>
+        <div class="brand-s"><span id="topStamp">--:--</span><span class="ver" id="verBadge">v2.0</span></div>
       </div>
     </div>
     <div style="display:flex;gap:6px">
@@ -777,6 +845,22 @@
 
     <div class="loc-grid" id="locGrid"></div>
 
+    <div class="card hl" id="autoCard">
+      <div class="card-h"><div class="card-t">⚡ 삼성 루틴 자동 기록</div><div class="card-note">갤럭시 모드 및 루틴</div></div>
+      <div class="card-sub">갤럭시 <b>모드 및 루틴</b>에서 아래 주소를 「웹사이트 열기」로 열게 해 두면, 앱을 직접 누르지 않아도 도착·출발할 때 출근·퇴근이 자동으로 기록됩니다. 근무지 이름을 바꾸면 주소는 그대로이고 이름만 따라 바뀝니다.</div>
+      <div id="autoList"></div>
+      <details class="autoguide" open>
+        <summary>📱 갤럭시 모드 및 루틴 3단계 설정</summary>
+        <ol>
+          <li><b>설정 → 모드 및 루틴 → 루틴 → ＋ 루틴 추가</b> (이름 예: 출근 자동 기록)</li>
+          <li>조건: <b>장소</b> → <b>도착</b>(출근) 또는 <b>출발</b>(퇴근) → 지도에서 해당 근무지 위치를 찍고 반경을 정합니다(예: 100m)</li>
+          <li>동작: <b>웹사이트 열기</b> → 위 <b>출근 URL</b> 또는 <b>퇴근 URL</b>을 붙여넣기 → 저장</li>
+        </ol>
+        <div class="limit">⚠️ 휴대폰이 잠겨 있으면 잠금 해제 후 브라우저가 열릴 수 있어요. 루틴이 열릴 때 앱이 잠깐 앞에 나타났다가 기록을 마치고, 새로고침해도 같은 기록이 두 번 남지 않습니다(같은 동작은 2분 안에 한 번만 기록).</div>
+        <div class="note">· 주소의 <b>loc=1·2·3</b> 은 근무지 번호(또는 장소 ID)입니다. 도착과 출발을 루틴 하나로 합치고 싶으면 각 근무지의 <b>토글 URL</b>(?auto=toggle)을 쓰세요 — 근무 중이면 퇴근, 아니면 출근으로 바뀝니다.</div>
+      </details>
+    </div>
+
     <div class="card">
       <div class="card-h"><div class="card-t">위치가 안 잡힐 때</div></div>
       <ul style="margin:0;padding-left:17px;font-size:11.5px;line-height:1.7;color:var(--muted)">
@@ -823,9 +907,20 @@
   var LS_LOCS = 'COMMUTE_LOCS_V1';
   var LS_LOGS = 'COMMUTE_LOGS_V1';
   var LS_SET = 'COMMUTE_SETTINGS_V1';
+  var LS_AUTO_LAST = 'COMMUTE_AUTO_LAST_V2';
+  var APP_VERSION = '2.0.0';
+  var LIVE_BASE = 'https://you9502117-eng.github.io/commute-tracker/';
+  var AUTO_DUP_MS = 2 * 60 * 1000;
   var DEFAULT_RADIUS = 150;
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
   var SAMPLE_NAME = '샘플 근무지';
+  /* 빠른 입력 칩 — 탭하면 위도·경도 입력칸만 채웁니다(저장은 사용자가 「저장」을 누를 때) */
+  var QUICK_PLACES = [
+    { name: '제주 수망리 현장', lat: 33.365203, lng: 126.676787 },
+    { name: '올리브영 울산삼산대로점', lat: 35.539119, lng: 129.335115 }
+  ];
+  var SRC_LABEL = { gps: 'GPS', manual: '수동', routine: '삼성 루틴' };
+  function normSrc(v) { return (v === 'manual' || v === 'gps' || v === 'routine') ? v : null; }
 
   function $(sel) { return document.querySelector(sel); }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -919,14 +1014,16 @@
     } catch (e) { return false; }
   })();
 
+  function newLocId() { return 'p' + Math.random().toString(36).slice(2, 8); }
   function blankLoc() {
-    return { name: '', note: '', lat: null, lng: null, radiusM: DEFAULT_RADIUS, active: true, updatedAt: null };
+    return { id: newLocId(), name: '', note: '', lat: null, lng: null, radiusM: DEFAULT_RADIUS, active: true, updatedAt: null };
   }
   function normalizeLoc(o) {
     var b = blankLoc();
     if (!o || typeof o !== 'object') return b;
     var lat = num(o.lat), lng = num(o.lng);
     return {
+      id: (typeof o.id === 'string' && o.id.trim()) ? o.id.trim() : b.id,
       name: typeof o.name === 'string' ? o.name : '',
       note: typeof o.note === 'string' ? o.note : '',
       lat: (lat != null && Math.abs(lat) <= 90) ? lat : null,
@@ -935,6 +1032,62 @@
       active: o.active !== false,
       updatedAt: typeof o.updatedAt === 'number' ? o.updatedAt : null
     };
+  }
+  /* 삼성 루틴 주소의 loc 값: 1·2·3(근무지 번호) / loc1·p2 같은 별칭 / 저장된 장소 id / 근무지 이름 */
+  function resolveLocParam(raw) {
+    if (raw === null || raw === undefined) return -1;
+    var s = String(raw).trim();
+    if (!s) return -1;
+    try { s = decodeURIComponent(s); } catch (e) { /* 그대로 사용 */ }
+    s = s.trim();
+    var m = s.match(/^(?:loc|slot|place|p|l)[-_ ]?([1-3])$/i);
+    if (m) return Number(m[1]) - 1;
+    if (/^[1-3]$/.test(s)) return Number(s) - 1;
+    var i, l;
+    for (i = 0; i < 3; i++) {
+      l = state.locs[i];
+      if (l && l.id && l.id === s) return i;
+    }
+    var sl = s.toLowerCase();
+    for (i = 0; i < 3; i++) {
+      l = state.locs[i];
+      if (l && l.name && l.name.trim() && l.name.trim().toLowerCase() === sl) return i;
+    }
+    return -1;
+  }
+  /* 기록 하나를 v1·v2 공통 모양으로 정리 (v1 기록은 manual 여부로 출처를 추정) */
+  function normalizeLog(r) {
+    if (!r || typeof r !== 'object' || typeof r.date !== 'string') return null;
+    var inSrc = normSrc(r.inSrc) || (r.manual ? 'manual' : 'gps');
+    var outHM = (typeof r.outHM === 'string' && r.outHM) ? r.outHM : null;
+    var outSrc = outHM ? (normSrc(r.outSrc) || inSrc) : null;
+    return {
+      id: typeof r.id === 'string' ? r.id : uid(),
+      date: r.date,
+      inHM: typeof r.inHM === 'string' ? r.inHM : '09:00',
+      outHM: outHM,
+      locIdx: (typeof r.locIdx === 'number' && r.locIdx >= 0 && r.locIdx < 3) ? r.locIdx : null,
+      locName: typeof r.locName === 'string' ? r.locName : '',
+      memo: typeof r.memo === 'string' ? r.memo : '',
+      manual: !!r.manual,
+      inRadius: r.inRadius !== false,
+      distM: num(r.distM),
+      sample: !!r.sample,
+      inSrc: inSrc,
+      outSrc: outSrc
+    };
+  }
+  function srcOf(r) { return normSrc(r && r.inSrc) || (r && r.manual ? 'manual' : 'gps'); }
+  function srcLabel(s) { return SRC_LABEL[s] || SRC_LABEL.gps; }
+  function srcTag(s, prefix) {
+    var k = normSrc(s) || 'gps';
+    return '<span class="tag ' + (k === 'routine' ? 'r' : k === 'manual' ? 'm' : 'g') + '" title="기록 출처: ' + srcLabel(k) + '">' + esc((prefix || '') + srcLabel(k)) + '</span>';
+  }
+  function srcBadges(r) {
+    var inS = srcOf(r);
+    var html = srcTag(inS);
+    if (r.outHM && r.outSrc && r.outSrc !== inS) html += srcTag(r.outSrc, '퇴근 ');
+    return html;
   }
   function readJSON(key, fallback) {
     if (!storageOK) return fallback;
@@ -977,21 +1130,7 @@
     state.locs = slots;
 
     var g = readJSON(LS_LOGS, []);
-    state.logs = Array.isArray(g) ? g.filter(function (r) { return r && typeof r.date === 'string'; }).map(function (r) {
-      return {
-        id: typeof r.id === 'string' ? r.id : uid(),
-        date: r.date,
-        inHM: typeof r.inHM === 'string' ? r.inHM : '09:00',
-        outHM: (typeof r.outHM === 'string' && r.outHM) ? r.outHM : null,
-        locIdx: (typeof r.locIdx === 'number' && r.locIdx >= 0 && r.locIdx < 3) ? r.locIdx : null,
-        locName: typeof r.locName === 'string' ? r.locName : '',
-        memo: typeof r.memo === 'string' ? r.memo : '',
-        manual: !!r.manual,
-        inRadius: r.inRadius !== false,
-        distM: num(r.distM),
-        sample: !!r.sample
-      };
-    }) : [];
+    state.logs = Array.isArray(g) ? g.map(normalizeLog).filter(function (r) { return !!r; }) : [];
 
     var s = readJSON(LS_SET, null) || {};
     state.settings = {
@@ -1015,6 +1154,128 @@
     el.className = 'toast on' + (kind ? ' ' + kind : '');
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.className = 'toast'; }, 3000);
+  }
+
+  /* ---------- v2: 상단 자동 기록 배너 ---------- */
+  var autoBannerTimer = null;
+  function hideAutoBanner() {
+    var el = $('#autoBanner');
+    if (!el) return;
+    el.className = 'autobanner';
+    el.hidden = true;
+    if (autoBannerTimer) { clearTimeout(autoBannerTimer); autoBannerTimer = null; }
+  }
+  function showAutoBanner(kind, title, sub) {
+    var el = $('#autoBanner');
+    if (!el) return;
+    var k = kind || 'ok';
+    var ico = k === 'ok' ? '✅' : (k === 'info' ? 'ℹ️' : '⚠️');
+    el.className = 'autobanner on ' + k;
+    el.innerHTML = '<div class="ab-ico" aria-hidden="true">' + ico + '</div>' +
+      '<div class="ab-body"><div class="ab-t">' + esc(title) + '</div>' +
+      (sub ? '<div class="ab-s">' + esc(sub) + '</div>' : '') + '</div>' +
+      '<button class="ab-x" type="button" aria-label="알림 닫기">×</button>';
+    el.hidden = false;
+    el.querySelector('.ab-x').addEventListener('click', hideAutoBanner);
+    if (autoBannerTimer) clearTimeout(autoBannerTimer);
+    autoBannerTimer = setTimeout(hideAutoBanner, 10000);
+  }
+
+  /* ---------- v2: 클립보드 복사 (차단 환경 폴백 포함) ---------- */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+          return;
+        } catch (e) { /* 아래 폴백 */ }
+      }
+      resolve(fallbackCopy(text));
+    });
+  }
+  function showCopyFallback(label, text) {
+    openModal({
+      title: label + ' — 직접 복사',
+      body: '<div>브라우저가 자동 복사를 막고 있어요. 아래 주소를 길게 눌러 전체 선택한 뒤 복사해 주세요.</div>' +
+            '<input class="inp" id="copyFallbackInput" readonly value="' + esc(text) + '" style="margin-top:9px;font-family:var(--mono);font-size:11px;line-height:1.5">',
+      okText: '닫기', hideCancel: true
+    });
+    setTimeout(function () {
+      var inp = document.getElementById('copyFallbackInput');
+      if (inp) { try { inp.focus(); inp.select(); } catch (e) {} }
+    }, 40);
+  }
+
+  /* ======================================================================
+     2-B. 구글 지도 링크 · 좌표 추출기
+     ====================================================================== */
+  var SHORT_LINK_MSG = '단축 링크(maps.app.goo.gl, goo.gl/maps 등)는 구글 서버가 최종 주소로 바꿔 주는 주소라서, CORS 때문에 이 앱(브라우저 단독·서버 없음)이 직접 펼칠 수 없어요.\n' +
+    '① 구글 지도 앱에서 그 장소를 연 뒤 주소창의 전체 주소(…/@위도,경도…)를 복사해 붙여넣거나, ② 지도에서 핀을 길게 눌러 나오는 위도·경도 숫자(예: 33.365203, 126.676787)를 복사해 붙여넣어 주세요.';
+  function finishCoords(latS, lngS, kind) {
+    var lat = Number(latS), lng = Number(lngS);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+      return { ok: false, code: 'range', msg: '위도는 -90~90, 경도는 -180~180 범위여야 해요. (위도가 앞, 경도가 뒤)' };
+    }
+    return { ok: true, lat: lat, lng: lng, kind: kind, msg: '좌표 추출 완료 · ' + lat.toFixed(6) + ', ' + lng.toFixed(6) + ' (' + kind + ')' };
+  }
+  function parseMapCoords(input) {
+    var raw = String(input == null ? '' : input).trim();
+    if (!raw) return { ok: false, code: 'empty', msg: '지도 링크나 좌표를 붙여넣어 주세요.' };
+    if (/(^|[\/\s])(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs)(\/|\?|$)/i.test(raw) || /^(maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(raw)) {
+      return { ok: false, code: 'short', msg: SHORT_LINK_MSG };
+    }
+    var m;
+    // 1) 구글 지도 장소 URL의 핀 좌표: !3d위도!4d경도 (가장 정확)
+    m = raw.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+    if (m) return finishCoords(m[1], m[2], '구글 지도 핀 좌표 !3d·!4d');
+    var parsedUrl = null;
+    try { parsedUrl = new URL(raw); } catch (e) { parsedUrl = null; }
+    if (parsedUrl) {
+      var keys = ['q', 'query', 'll', 'destination', 'daddr', 'sll', 'center'];
+      for (var k = 0; k < keys.length; k++) {
+        var v = parsedUrl.searchParams.get(keys[k]);
+        if (!v) continue;
+        v = v.replace(/^loc:\s*/i, '');
+        var qm = v.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)/);
+        if (qm) return finishCoords(qm[1], qm[2], '지도 링크 ' + keys[k] + ' 값');
+      }
+      // 2) 경로 형식: /@위도,경도,17z  ·  /maps/search/위도,+경도  ·  /place/위도,경도
+      m = raw.match(/@\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+      if (m) return finishCoords(m[1], m[2], '지도 링크 @ 좌표');
+      m = raw.match(/\/maps\/(?:search|place|dir)\/(-?\d+(?:\.\d+)?)\s*,\s*\+?(-?\d+(?:\.\d+)?)/);
+      if (m) return finishCoords(m[1], m[2], '지도 링크 경로 좌표');
+    } else {
+      m = raw.match(/[?&](?:ll|q|query|destination)=(-?\d+(?:\.\d+)?)\s*(?:,|%2C|\s)\s*(-?\d+(?:\.\d+)?)/i);
+      if (m) return finishCoords(m[1], m[2], '링크 파라미터');
+      m = raw.match(/@\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+      if (m) return finishCoords(m[1], m[2], '지도 링크 @ 좌표');
+    }
+    // 3) 숫자 직접: "33.365203, 126.676787" · "33.365203 126.676787" · "33.365203\n126.676787"
+    m = raw.match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+    if (m) return finishCoords(m[1], m[2], '좌표 숫자');
+    // 4) "위도 33.3 경도 126.6"
+    m = raw.match(/위도\s*[:=]?\s*(-?\d+(?:\.\d+)?)[^\d-]+경도\s*[:=]?\s*(-?\d+(?:\.\d+)?)/);
+    if (m) return finishCoords(m[1], m[2], '위도·경도');
+    return { ok: false, code: 'noparse', msg: '좌표를 찾지 못했어요. 구글 지도 전체 주소(…/@위도,경도… 또는 ?q=위도,경도) 또는 "위도, 경도" 숫자를 붙여넣어 주세요.' };
   }
 
   var modalHandlers = { ok: null, cancel: null };
@@ -1375,6 +1636,17 @@
       '<div class="loc-status ' + statusCls + '" id="locStatus' + i + '">' + esc(status) + '</div>' +
       '<div class="field"><label>근무지 이름</label><input class="inp" id="locName' + i + '" maxlength="24" placeholder="예: 현장 사무실" value="' + esc(l.name) + '"></div>' +
       '<div class="field"><label>메모 · 주소</label><input class="inp" id="locNote' + i + '" maxlength="60" placeholder="예: 본사 3층 공무팀" value="' + esc(l.note) + '"></div>' +
+      '<div class="field"><label>🗺️ 지도 링크 또는 좌표 붙여넣기</label>' +
+        '<div class="paste-row">' +
+          '<input class="inp" id="locPaste' + i + '" inputmode="text" autocomplete="off" placeholder="구글 지도 주소 또는 33.365203, 126.676787">' +
+          '<button class="btn pri sm" id="btnExtract' + i + '" type="button">좌표 추출</button>' +
+        '</div>' +
+        '<div class="qchips" aria-label="빠른 입력 칩">' +
+          '<button class="qchip" type="button" data-q="0">📍 ' + esc(QUICK_PLACES[0].name) + '</button>' +
+          '<button class="qchip" type="button" data-q="1">📍 ' + esc(QUICK_PLACES[1].name) + '</button>' +
+        '</div>' +
+        '<div class="paste-msg" id="locPasteMsg' + i + '"></div>' +
+      '</div>' +
       '<div class="row2">' +
         '<div class="field"><label>위도 (lat)</label><input class="inp" id="locLat' + i + '" inputmode="decimal" placeholder="예: 37.123456" value="' + (has ? Number(l.lat).toFixed(6) : '') + '"></div>' +
         '<div class="field"><label>경도 (lng)</label><input class="inp" id="locLng' + i + '" inputmode="decimal" placeholder="예: 127.123456" value="' + (has ? Number(l.lng).toFixed(6) : '') + '"></div>' +
@@ -1408,7 +1680,7 @@
 
     function commit(partial, silent) {
       var cur = state.locs[i] || blankLoc();
-      state.locs[i] = Object.assign({}, cur, partial, { updatedAt: Date.now() });
+      state.locs[i] = Object.assign({}, cur, { id: cur.id || newLocId() }, partial, { updatedAt: Date.now() });
       saveLocs();
       if (headT) headT.textContent = locDisplayName(state.locs[i], i);
       var st = card.querySelector('#locStatus' + i);
@@ -1433,6 +1705,42 @@
     nameEl.addEventListener('input', function () { commit({ name: nameEl.value }, true); });
     nameEl.addEventListener('change', function () { renderAll(); });
     noteEl.addEventListener('input', function () { commit({ note: noteEl.value }, true); });
+
+    /* v2: 지도 링크·좌표 추출 + 빠른 입력 칩 (칩은 입력칸만 채우고 저장하지 않음) */
+    var pasteEl = card.querySelector('#locPaste' + i);
+    var msgEl = card.querySelector('#locPasteMsg' + i);
+    function setPasteMsg(cls, text) {
+      if (!msgEl) return;
+      msgEl.className = 'paste-msg' + (text ? ' on ' + cls : '');
+      msgEl.textContent = text || '';
+    }
+    card.querySelector('#btnExtract' + i).addEventListener('click', function () {
+      var res = parseMapCoords(pasteEl.value);
+      if (!res.ok) {
+        setPasteMsg(res.code === 'short' ? 'warn' : 'bad', res.msg);
+        toast(res.code === 'short' ? '단축 링크는 바로 풀 수 없어요 — 전체 주소나 좌표 숫자를 붙여넣어 주세요' : '좌표를 찾지 못했어요', res.code === 'short' ? 'warn' : 'bad');
+        return;
+      }
+      latEl.value = res.lat.toFixed(6);
+      lngEl.value = res.lng.toFixed(6);
+      commit({ lat: res.lat, lng: res.lng }, true);
+      setPasteMsg('ok', res.msg + ' — 저장됐어요. 이름·반경을 확인한 뒤 「저장」을 누르세요.');
+      pasteEl.value = '';
+      toast('좌표 추출 · ' + res.lat.toFixed(5) + ', ' + res.lng.toFixed(5), 'ok');
+    });
+    pasteEl.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); card.querySelector('#btnExtract' + i).click(); }
+    });
+    Array.prototype.forEach.call(card.querySelectorAll('.qchip'), function (chip) {
+      chip.addEventListener('click', function () {
+        var q = QUICK_PLACES[Number(chip.getAttribute('data-q'))];
+        if (!q) return;
+        latEl.value = q.lat.toFixed(6);
+        lngEl.value = q.lng.toFixed(6);
+        setPasteMsg('ok', '「' + q.name + '」 좌표(' + q.lat.toFixed(6) + ', ' + q.lng.toFixed(6) + ')를 입력칸에 채웠어요.\n아직 저장 전이니 이름·반경을 확인하고 「저장」을 눌러 주세요.');
+        toast('「' + q.name + '」 좌표를 입력칸에 채웠어요 · 저장을 눌러 주세요', 'ok');
+      });
+    });
 
     function syncCoordsFromInputs() {
       var lat = num(latEl.value), lng = num(lngEl.value);
@@ -1583,7 +1891,9 @@
       manual: !!manual,
       inRadius: inRadius !== false,
       distM: (dist == null ? null : Math.round(dist)),
-      sample: false
+      sample: false,
+      inSrc: 'gps',
+      outSrc: null
     };
     addRecord(rec);
     renderAll();
@@ -1616,7 +1926,8 @@
         if (outHM && hmToMin(outHM) === hmToMin(inHM)) { toast('출근과 퇴근 시각이 같을 수 없어요', 'bad'); return false; }
         addRecord({
           id: uid(), date: localISO(), inHM: inHM, outHM: outHM,
-          locIdx: idx, locName: name, memo: memo, manual: true, inRadius: false, distM: null, sample: false
+          locIdx: idx, locName: name, memo: memo, manual: true, inRadius: false, distM: null, sample: false,
+          inSrc: 'manual', outSrc: outHM ? 'manual' : null
         });
         renderAll();
         toast(outHM ? '수동 기록 저장 · ' + inHM + '~' + outHM : '수동 출근 기록 ' + inHM, 'ok');
@@ -1636,6 +1947,7 @@
     var outHM = nowHM();
     var before = recMin({ inHM: open.inHM, outHM: outHM });
     open.outHM = outHM;
+    open.outSrc = 'gps';
     saveLogs();
     var day = aggDay(open.date);
     renderAll();
@@ -1773,8 +2085,7 @@
     } else {
       tl.innerHTML = recs.map(function (r) {
         var dur = r.outHM ? fmtDur(recMin(r)) : '진행 중';
-        var tags = '';
-        if (r.manual) tags += '<span class="tag m">수동</span>';
+        var tags = srcBadges(r);
         if (r.inRadius === false && r.outHM) tags += '<span class="tag o">반경 밖</span>';
         if (r.sample) tags += '<span class="tag s">샘플</span>';
         return '<div class="trow">' +
@@ -1809,9 +2120,19 @@
         '<div class="td" style="color:' + (cls === 'ok' ? '#6EE7B7' : cls === 'bad' ? '#FCA5A5' : cls === 'warn' ? '#FCD34D' : 'var(--dim)') + '">' + stTxt + '</div>' +
       '</div>';
     }
-    hl.innerHTML = rows + '<button class="btn ghost block sm" id="btnGoLoc" type="button" style="margin-top:8px">근무지 설정 고치기 →</button>';
+    hl.innerHTML = rows +
+      '<button class="btn ghost block sm" id="btnGoLoc" type="button" style="margin-top:8px">근무지 설정 고치기 →</button>' +
+      '<button class="btn ghost block sm" id="btnGoAuto" type="button" style="margin-top:7px">⚡ 삼성 루틴 자동 기록 주소 보기 →</button>';
     var goLoc = $('#btnGoLoc');
     if (goLoc) goLoc.addEventListener('click', function () { setTab('loc'); });
+    var goAuto = $('#btnGoAuto');
+    if (goAuto) goAuto.addEventListener('click', function () {
+      setTab('loc');
+      setTimeout(function () {
+        var c = document.getElementById('autoCard');
+        if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    });
 
     paintHomeLive();
     paintGpsBadge();
@@ -2184,9 +2505,8 @@
         '<div class="d2">' + (a.net ? fmtDur(a.net) : '진행 중') + (a.openCount ? ' · 진행 중' : '') + '</div></div>';
       recs.forEach(function (r) {
         var dur = r.outHM ? fmtDur(recMin(r)) : '진행 중';
-        var tags = '';
+        var tags = srcBadges(r);
         if (r.sample) tags += '<span class="tag s">샘플</span>';
-        if (r.manual) tags += '<span class="tag m">수동</span>';
         if (r.inRadius === false && r.outHM) tags += '<span class="tag o">반경 밖</span>';
         html += '<div class="rec' + (!r.outHM ? ' open' : '') + '" data-id="' + r.id + '">' +
           '<div class="rt">' + esc(r.inHM) + '<span class="ar">→</span>' + (r.outHM ? esc(r.outHM) : '…') + '</div>' +
@@ -2241,11 +2561,13 @@
         var idx = sel === 'none' ? null : Number(sel);
         var locName = idx == null ? '' : locDisplayName(state.locs[idx], idx);
         if (isNew) {
-          addRecord({ id: uid(), date: date, inHM: inHM, outHM: outHM, locIdx: idx, locName: locName, memo: memo, manual: true, inRadius: false, distM: null, sample: false });
+          addRecord({ id: uid(), date: date, inHM: inHM, outHM: outHM, locIdx: idx, locName: locName, memo: memo, manual: true, inRadius: false, distM: null, sample: false, inSrc: 'manual', outSrc: outHM ? 'manual' : null });
           toast('기록 추가 완료', 'ok');
         } else {
           rec.date = date; rec.inHM = inHM; rec.outHM = outHM; rec.locIdx = idx;
           rec.locName = locName; rec.memo = memo;
+          if (!normSrc(rec.inSrc)) rec.inSrc = srcOf(rec);
+          rec.outSrc = outHM ? (normSrc(rec.outSrc) || rec.inSrc) : null;
           saveLogs();
           toast('기록 수정 완료', 'ok');
         }
@@ -2290,7 +2612,7 @@
 
   function exportCSV() {
     if (!state.logs.length) { toast('내보낼 기록이 없어요', 'warn'); return; }
-    var head = ['날짜', '요일', '출근', '퇴근', '근무(분)', '휴게공제(분)', '실근무(분)', '근무지', '반경내', '수동', '메모', '샘플'];
+    var head = ['날짜', '요일', '출근', '퇴근', '근무(분)', '휴게공제(분)', '실근무(분)', '근무지', '반경내', '수동', '메모', '샘플', '출처'];
     var lines = [head.join(',')];
     var firstClosed = {};
     state.logs.forEach(function (r) {
@@ -2314,7 +2636,8 @@
         r.inRadius === false ? 'N' : 'Y',
         r.manual ? 'Y' : 'N',
         r.memo || '',
-        r.sample ? 'Y' : 'N'
+        r.sample ? 'Y' : 'N',
+        (r.outHM && r.outSrc && r.outSrc !== srcOf(r)) ? (srcLabel(srcOf(r)) + '→' + srcLabel(r.outSrc)) : srcLabel(srcOf(r))
       ];
       lines.push(cells.map(function (c) {
         var s = String(c == null ? '' : c);
@@ -2329,7 +2652,7 @@
   function exportJSON() {
     var payload = {
       app: 'commute-tracker',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       locs: state.locs,
       logs: state.logs,
@@ -2354,21 +2677,7 @@
           state.locs = slots;
           saveLocs();
         }
-        state.logs = data.logs.filter(function (r) { return r && typeof r.date === 'string'; }).map(function (r) {
-          return {
-            id: typeof r.id === 'string' ? r.id : uid(),
-            date: r.date,
-            inHM: typeof r.inHM === 'string' ? r.inHM : '09:00',
-            outHM: (typeof r.outHM === 'string' && r.outHM) ? r.outHM : null,
-            locIdx: (typeof r.locIdx === 'number' && r.locIdx >= 0 && r.locIdx < 3) ? r.locIdx : null,
-            locName: typeof r.locName === 'string' ? r.locName : '',
-            memo: typeof r.memo === 'string' ? r.memo : '',
-            manual: !!r.manual,
-            inRadius: r.inRadius !== false,
-            distM: num(r.distM),
-            sample: !!r.sample
-          };
-        });
+        state.logs = data.logs.map(normalizeLog).filter(function (r) { return !!r; });
         saveLogs();
         if (data.settings && typeof data.settings === 'object') {
           state.settings = {
@@ -2495,6 +2804,134 @@
   }
 
   /* ======================================================================
+     12-B. 삼성 루틴 자동 기록 (URL 트리거 · 자동화 카드)
+     ====================================================================== */
+  function appBaseUrl() {
+    var host = location.hostname || '';
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(host)) return LIVE_BASE;
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      var p = location.pathname.replace(/index\.html?$/i, '');
+      if (p.charAt(p.length - 1) !== '/') p += '/';
+      return location.origin + p;
+    }
+    return LIVE_BASE;
+  }
+  function autoUrl(act, idx) { return appBaseUrl() + '?auto=' + act + '&loc=' + (idx + 1); }
+
+  function onCopyClick(btn, text, label) {
+    copyText(text).then(function (ok) {
+      if (ok) {
+        var old = btn.getAttribute('data-old') || btn.textContent;
+        btn.setAttribute('data-old', old);
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        toast(label + ' 복사 완료', 'ok');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+      } else {
+        showCopyFallback(label, text);
+      }
+    });
+  }
+
+  function renderAutomation() {
+    var host = $('#autoList');
+    if (!host) return;
+    var html = '';
+    for (var i = 0; i < 3; i++) {
+      var l = state.locs[i] || blankLoc();
+      var has = locHasCoords(l);
+      var hasName = !!(l.name && l.name.trim());
+      var nm = locDisplayName(l, i);
+      var inU = autoUrl('in', i), outU = autoUrl('out', i), togU = autoUrl('toggle', i);
+      html += '<div class="auto-loc" data-idx="' + i + '" id="autoLoc' + i + '">' +
+        '<div class="auto-h"><div class="loc-no">' + pad3(i + 1) + '</div><div class="auto-n">' + esc(nm) +
+          (hasName ? '' : '<span class="auto-warn"> · 이름 미등록</span>') + (has ? '' : ' <span class="auto-warn">· 좌표 없음</span>') + '</div></div>' +
+        '<div class="auto-u"><div class="au-top"><span class="au-tag in">출근 URL</span>' +
+          '<button class="btn tiny pri au-copy" type="button" id="btnCopyIn' + i + '" data-copy="' + esc(inU) + '" data-label="' + esc(nm + ' 출근 URL') + '">복사</button></div>' +
+          '<code class="au-url" id="autoUrlIn' + i + '">' + esc(inU) + '</code></div>' +
+        '<div class="auto-u"><div class="au-top"><span class="au-tag out">퇴근 URL</span>' +
+          '<button class="btn tiny au-copy" type="button" id="btnCopyOut' + i + '" data-copy="' + esc(outU) + '" data-label="' + esc(nm + ' 퇴근 URL') + '">복사</button></div>' +
+          '<code class="au-url" id="autoUrlOut' + i + '">' + esc(outU) + '</code></div>' +
+        '<button class="btn sm ghost block auto-tog" type="button" id="btnCopyTog' + i + '" data-copy="' + esc(togU) + '" data-label="' + esc(nm + ' 토글 URL') + '" title="' + esc(togU) + '">↔ 토글 URL 복사 (근무 중이면 퇴근, 아니면 출근)</button>' +
+      '</div>';
+    }
+    host.innerHTML = html;
+    host.onclick = function (ev) {
+      var t = ev.target;
+      var btn = null;
+      while (t && t !== host) {
+        if (t.getAttribute && t.getAttribute('data-copy')) { btn = t; break; }
+        t = t.parentNode;
+      }
+      if (!btn) return;
+      onCopyClick(btn, btn.getAttribute('data-copy'), btn.getAttribute('data-label') || 'URL');
+    };
+  }
+
+  function handleAutoTrigger() {
+    var search = location.search || '';
+    if (!search || search === '?') return false;
+    var qs;
+    try { qs = new URLSearchParams(search); } catch (e) { return false; }
+    var actRaw = String(qs.get('auto') || '').trim().toLowerCase();
+    if (!actRaw) return false;
+    var locRaw = qs.get('loc');
+    // 처리 후 쿼리 파라미터 제거 — 새로고침해도 중복 기록되지 않게
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e2) { /* file:// 등 미지원 환경 */ }
+    var act = (actRaw === 'in' || actRaw === 'checkin') ? 'in' : (actRaw === 'out' || actRaw === 'checkout') ? 'out' : (actRaw === 'toggle') ? 'toggle' : '';
+    if (!act) {
+      showAutoBanner('warn', '삼성 루틴 주소 형식이 올바르지 않아요', 'auto=in · out · toggle 중 하나를 넣어 주세요. 예: ?auto=in&loc=1');
+      return true;
+    }
+    var idx = resolveLocParam(locRaw);
+    if (idx < 0) {
+      showAutoBanner('warn', '삼성 루틴 · 장소를 찾을 수 없어 기록하지 않았어요', '주소의 loc 값(1~3 또는 장소 ID)을 확인해 주세요. 받은 값: ' + (locRaw == null || locRaw === '' ? '(없음)' : String(locRaw).slice(0, 24)));
+      return true;
+    }
+    var loc = state.locs[idx] || blankLoc();
+    var locName = locDisplayName(loc, idx);
+    var open = openSession();
+    var desired = act === 'toggle' ? (open ? 'out' : 'in') : act;
+    var now = Date.now();
+    var last = readJSON(LS_AUTO_LAST, null);
+    var sameAction = !!last && last.idx === idx && (last.act === desired || (act === 'toggle' && last.raw === 'toggle'));
+    if (sameAction && typeof last.ts === 'number' && (now - last.ts) >= 0 && (now - last.ts) < AUTO_DUP_MS) {
+      showAutoBanner('warn', '삼성 루틴 · ' + locName + ' ' + (desired === 'in' ? '출근' : '퇴근') + ' 요청이 2분 안에 또 와서 건너뛰었어요', '같은 동작은 2분 안에 한 번만 기록됩니다. 방금 기록된 내용은 그대로 있어요.');
+      return true;
+    }
+    if (desired === 'in') {
+      if (open) {
+        showAutoBanner('warn', '삼성 루틴 · 이미 근무 중이라 새로 기록하지 않았어요', (open.locName || '근무지 미지정') + ' · 출근 ' + open.inHM + '부터 기록 중입니다.');
+        return true;
+      }
+      var inHM = nowHM();
+      addRecord({
+        id: uid(), date: localISO(), inHM: inHM, outHM: null,
+        locIdx: idx, locName: locName, memo: '', manual: false,
+        inRadius: true, distM: null, sample: false, inSrc: 'routine', outSrc: null
+      });
+      writeJSON(LS_AUTO_LAST, { act: 'in', raw: act, idx: idx, ts: now });
+      renderAll();
+      showAutoBanner('ok', '삼성 루틴으로 ' + locName + ' 출근 기록 완료 · ' + inHM, '오늘 기록에 추가됐어요. 배너를 누르면 닫혀요.');
+      return true;
+    }
+    if (!open) {
+      showAutoBanner('warn', '삼성 루틴 · 퇴근할 출근 기록이 없어요', locName + ' 퇴근을 요청받았지만 열린 출근 기록이 없습니다. 출근 기록 후 다시 시도해 주세요.');
+      return true;
+    }
+    var outHM = nowHM();
+    var durMin = recMin({ inHM: open.inHM, outHM: outHM });
+    open.outHM = outHM;
+    open.outSrc = 'routine';
+    saveLogs();
+    writeJSON(LS_AUTO_LAST, { act: 'out', raw: act, idx: idx, ts: now });
+    renderAll();
+    var nm = open.locName || locName;
+    showAutoBanner('ok', '삼성 루틴으로 ' + nm + ' 퇴근 기록 완료 · ' + outHM, '근무 ' + fmtDur(durMin) + ' · 출근 ' + open.inHM + ' → 퇴근 ' + outHM);
+    return true;
+  }
+
+  /* ======================================================================
      13. 렌더 오케스트레이션
      ====================================================================== */
   function renderAll() {
@@ -2502,6 +2939,7 @@
     renderDashboard();
     renderRecords();
     paintFixPanels();
+    renderAutomation();
   }
 
   /* ======================================================================
@@ -2631,6 +3069,7 @@
     setInterval(tick, 1000);
     tick();
     paintGpsBadge();
+    handleAutoTrigger();
     if (state.locs.some(locHasCoords) && gpsSecure()) {
       setTimeout(function () { requestFix(true); }, 700);
     }
@@ -2646,6 +3085,7 @@
 
   /* 테스트용 훅 (Node 검증에서 사용) */
   window.__CT__ = {
+    version: APP_VERSION,
     haversine: haversine,
     hmToMin: hmToMin,
     minToHM: minToHM,
@@ -2659,7 +3099,21 @@
     periodDays: periodDays,
     state: state,
     aggDay: aggDay,
-    loadState: loadState
+    loadState: loadState,
+    normalizeLoc: normalizeLoc,
+    normalizeLog: normalizeLog,
+    parseMapCoords: parseMapCoords,
+    resolveLocParam: resolveLocParam,
+    autoUrl: autoUrl,
+    appBaseUrl: appBaseUrl,
+    handleAutoTrigger: handleAutoTrigger,
+    srcOf: srcOf,
+    srcLabel: srcLabel,
+    srcBadges: srcBadges,
+    copyText: copyText,
+    showAutoBanner: showAutoBanner,
+    hideAutoBanner: hideAutoBanner,
+    QUICK_PLACES: QUICK_PLACES
   };
 })();
 </script>

@@ -1,5 +1,5 @@
-/* 출·퇴근 관리 대시보드 — 오프라인 캐시 (cache-first) */
-const CACHE_NAME = 'commute-tracker-v1';
+/* 출·퇴근 관리 대시보드 — 오프라인 캐시 (cache-first) · v2 (삼성 루틴 자동 기록 · 지도 링크/좌표 추출) */
+const CACHE_NAME = 'commute-tracker-v2';
 const ASSETS = [
   './',
   './index.html',
